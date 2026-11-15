@@ -1,6 +1,6 @@
 from flask import Blueprint, render_template, request, jsonify, redirect, url_for
 from app.models import Configuracao, Produto, Pedido, ItemPedido, db
-from app.blueprints.utils import calcular_taxa_entrega
+from app.blueprints.utils import calcular_taxa_entrega, calcular_taxa_por_bairro
 from app.blueprints.infinitypay import gerar_link_pagamento
 
 cliente_bp = Blueprint('cliente', __name__, url_prefix='/cliente')
@@ -24,6 +24,7 @@ def fechar_pedido():
 
     # Calcula a taxa de entrega
     taxa = calcular_taxa_entrega(data.get('lat'), data.get('lng'))
+    taxa_bairro = calcular_taxa_por_bairro(data.get('lat'), data.get('lng'))
     # if taxa == -1:
     #     return jsonify({"erro": "Endereço fora da área de entrega."}), 400
 
@@ -35,9 +36,9 @@ def fechar_pedido():
         endereco=data['endereco'],
         lat=data.get('lat'),
         lng=data.get('lng'),
-        taxa_entrega=taxa,
+        taxa_entrega=taxa_bairro,
         forma_pagamento=data['pagamento'],
-        total=float(data['total']) + taxa
+        total=float(data['total']) + taxa_bairro
     )
     db.session.add(novo_pedido)
     db.session.commit()
@@ -170,12 +171,13 @@ def api_calcular_frete():
     lng = data.get('lng')
     
     taxa = calcular_taxa_entrega(lat, lng)
+    taxa_bairro = calcular_taxa_por_bairro(lat, lng)
     print(f"Taxa de entrega calculada: {taxa}")  # Debugging line
     
     if taxa == -1:
         return jsonify({"erro": "Infelizmente seu endereço está fora da nossa área de entrega (máx 10km)."}), 400
         
-    return jsonify({"taxa": taxa})
+    return jsonify({"taxa": taxa, "taxa_bairro": taxa_bairro})
 
 
 @cliente_bp.route('/acompanhar')

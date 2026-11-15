@@ -239,7 +239,7 @@
                 return;
               }
 
-              taxaAtual = data.taxa;
+              taxaAtual = data.taxa_bairro; // Use a taxa calculada pelo backend
               document.getElementById("taxa-entrega").innerText = `R$ ${taxaAtual.toFixed(2)}`;
               document.getElementById("taxa-entrega").classList.replace("text-warning", "text-success");
 
