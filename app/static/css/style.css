@@ -160,3 +160,11 @@ body {
         height: 180px; 
     }
 }
+
+html {
+    scroll-behavior: smooth;
+}
+
+.pedido-card {
+    scroll-margin-top: 20px;
+}

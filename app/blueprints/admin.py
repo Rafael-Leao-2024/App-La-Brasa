@@ -130,6 +130,7 @@ def alterar_status(pedido_id):
     # Status permitidos: Recebido, Em Preparo, Saiu para Entrega, Concluido, Cancelado
     pedido.status = novo_status
     db.session.commit()
+    
     return jsonify({"sucesso": True, "novo_status": pedido.status})
 
 

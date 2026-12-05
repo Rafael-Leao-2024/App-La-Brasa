@@ -28,7 +28,7 @@
 <!-- Lista de Pedidos -->
 <div class="row">
   {% for pedido in pedidos %}
-  <div class="col-lg-6 mb-4">
+  <div class="col-lg-6 mb-4" id="pedido-{{ pedido.id }}">
     <!-- Borda colorida de acordo com o status -->
     <div
       class="card bg-dark text-white border-secondary h-100 shadow"
@@ -54,18 +54,21 @@
         </div>
 
         <p class="small mb-1">
-          <strong>Data Criaçao:</strong> {{ pedido.data_criacao.strftime('%d/%m/%Y %H:%M') }}
+          <strong>Data Criaçao:</strong> {{
+          pedido.data_criacao.strftime('%d/%m/%Y %H:%M') }}
         </p>
 
-        <p class="small mb-1">
-          <strong>Pagamento:</strong> {{ pedido.forma_pagamento|upper }}
-        </p>
         <p class="small mb-1">
           <strong>Status Pagamento:</strong>
-          {% if pedido.pago %}<span class="text-success">✅ PAGO</span>{% else
-          %}<span class="text-warning">❌ PENDENTE</span>{% endif %}
-        </p>
 
+          <span id="pagamento-{{ pedido.id }}">
+            {% if pedido.pago %}
+            <span class="text-success">PAGO</span>
+            {% else %}
+            <span class="text-warning">PENDENTE</span>
+            {% endif %}
+          </span>
+        </p>
 
         <p class="small mb-1">
           <strong>Total:</strong> R$ {{ "%.2f"|format(pedido.total) }}
@@ -77,7 +80,18 @@
         >
           <div>
             <span class="small d-block">Status Atual:</span>
-            <strong>{{ pedido.status }}</strong>
+            <!-- Status Atual se cancelado texto vermelho concluido verde -->
+            {% if pedido.status == 'Cancelado' %}
+            <strong id="status-{{ pedido.id }}" class="text-danger"
+              >{{ pedido.status }}</strong
+            >
+            {% elif pedido.status == 'Concluido' %}
+            <strong id="status-{{ pedido.id }}" class="text-success"
+              >{{ pedido.status }}</strong
+            >
+            {% else %}
+            <strong id="status-{{ pedido.id }}">{{ pedido.status }}</strong>
+            {% endif %}
           </div>
 
           <div class="dropdown">
@@ -90,45 +104,50 @@
             </button>
             <ul class="dropdown-menu dropdown-menu-light">
               <li>
-                <a
+                <button
+                  type="button"
                   class="dropdown-item"
-                  href="#"
                   onclick="alterarStatus({{ pedido.id }}, 'Recebido')"
-                  >Recebido</a
                 >
+                  Recebido
+                </button>
               </li>
               <li>
-                <a
+                <button
+                  type="button"
                   class="dropdown-item"
-                  href="#"
                   onclick="alterarStatus({{ pedido.id }}, 'Em Preparo')"
-                  >Em Preparo</a
                 >
+                  Em Preparo
+                </button>
               </li>
               <li>
-                <a
+                <button
+                  type="button"
                   class="dropdown-item"
-                  href="#"
                   onclick="alterarStatus({{ pedido.id }}, 'Saiu para Entrega')"
-                  >Saiu para Entrega</a
                 >
+                  Saiu para Entrega
+                </button>
               </li>
               <li>
-                <a
+                <button
+                  type="button"
                   class="dropdown-item"
-                  href="#"
                   onclick="alterarStatus({{ pedido.id }}, 'Concluido')"
-                  >Concluído</a
                 >
+                  Concluído
+                </button>
               </li>
               <li><hr class="dropdown-divider" /></li>
               <li>
-                <a
+                <button
+                  type="button"
                   class="dropdown-item text-danger"
-                  href="#"
                   onclick="alterarStatus({{ pedido.id }}, 'Cancelado')"
-                  >Cancelar Pedido</a
                 >
+                  Pedido Cancelado
+                </button>
               </li>
             </ul>
           </div>
@@ -161,6 +180,7 @@
           >🖨️ Imprimir</a
         >
         <button
+          id="btn-pago-{{ pedido.id }}"
           class="btn btn-sm {% if pedido.pago %}btn-success{% else %}btn-outline-warning{% endif %}"
           onclick="togglePago({{ pedido.id }})"
           title="Marcar/Desmarcar Pago"
@@ -187,15 +207,45 @@
     })
       .then((res) => res.json())
       .then((data) => {
-        if (data.sucesso) window.location.reload();
+        if (data.sucesso) {
+          // Atualiza somente o texto do status e cor do texto.
+          document.getElementById(`status-${id}`).textContent = novoStatus;
+          if (novoStatus === "Cancelado") {
+            document.getElementById(`status-${id}`).classList.remove("text-success");
+            document.getElementById(`status-${id}`).classList.add("text-danger");
+          } else if (novoStatus === "Concluido") {
+            document.getElementById(`status-${id}`).classList.remove("text-danger");
+            document.getElementById(`status-${id}`).classList.add("text-success");
+          } else {
+            document.getElementById(`status-${id}`).classList.remove("text-danger", "text-success");
+          }
+
+        }
       });
   }
 
   function togglePago(id) {
-    fetch(`/admin/api/marcar-pago/${id}`, { method: "POST" })
+    fetch(`/admin/api/marcar-pago/${id}`, {
+      method: "POST",
+    })
       .then((res) => res.json())
       .then((data) => {
-        if (data.sucesso) window.location.reload();
+        if (data.sucesso) {
+          const status = document.getElementById(`pagamento-${id}`);
+          const botao = document.getElementById(`btn-pago-${id}`);
+
+          if (data.pago) {
+            status.innerHTML = '<span class="text-success">PAGO</span>';
+
+            botao.classList.remove("btn-outline-warning");
+            botao.classList.add("btn-success");
+          } else {
+            status.innerHTML = '<span class="text-warning">PENDENTE</span>';
+
+            botao.classList.remove("btn-success");
+            botao.classList.add("btn-outline-warning");
+          }
+        }
       });
   }
 
