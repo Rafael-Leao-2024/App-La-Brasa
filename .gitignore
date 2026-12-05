@@ -56,3 +56,4 @@ desktop.ini
 *.log
 .cache/
 .pytest_cache/
+deletar.py

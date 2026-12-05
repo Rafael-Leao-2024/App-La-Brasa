@@ -67,7 +67,12 @@ def admin_produtos():
 @admin_bp.route('/novo-pedido')
 def admin_novo_pedido():
     # Pega lanches, bebidas e porções (tudo que NÃO é extra)
-    produtos = Produto.query.filter(Produto.categoria != 'extra', Produto.ativo == True).all()
+    produtos = Produto.query.filter(Produto.categoria != 'extra', Produto.ativo == True).order_by(db.case(
+                (Produto.categoria == 'lanche', 1),
+                (Produto.categoria == 'bebida', 2),
+                (Produto.categoria == 'porcao', 3),
+                else_=4
+            )).all()
     # Pega só os extras
     extras = Produto.query.filter_by(categoria='extra', ativo=True).all()
     return render_template('admin/novo_pedido.html', produtos=produtos, extras=extras)

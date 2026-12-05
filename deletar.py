@@ -1,7 +1,7 @@
 from app import create_app
 from app.models import Pedido, ItemPedido
 
-# Deletar itens de pedidos e pedios
+# Deletar itens de pedidos e pedidos
 
 app = create_app()
 
