@@ -28,7 +28,8 @@ def gerar_link_pagamento(pedido_id, total_reais, nome_cliente, descricao_pedido,
             }
         ],
         "customer": {
-            "name": nome_cliente
+            "name": nome_cliente,
+            "email": os.environ.get('EMAIL_LA_BRASA'),  # Pode ser preenchido se disponível
         }
     }
 
