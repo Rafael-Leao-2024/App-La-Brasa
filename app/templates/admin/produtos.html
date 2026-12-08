@@ -112,6 +112,7 @@
             {% for produto in produtos %}
             <tr class="{% if not produto.ativo %}opacity-50{% endif %}">
               <td>
+                <a href="{{  url_for('admin.editar_foto_produto', produto_id=produto.id) }}" title="Editar Foto">
                 {% if produto.foto %}
                 <img
                   src="{{ url_for('static', filename='uploads/' + produto.foto) }}"
@@ -125,6 +126,7 @@
                 {% else %}
                 <span class="badge bg-secondary">Sem foto</span>
                 {% endif %}
+                </a>
               </td>
               <td>{{ produto.nome }}</td>
               <td>R$ {{ "%.2f"|format(produto.preco) }}</td>

@@ -184,3 +184,26 @@ def salvar_edicao_produto(produto_id):
     return redirect(url_for('admin.admin_produtos'))
 
 
+@admin_bp.route('/produtos/editar-foto/<int:produto_id>', methods=['GET', 'POST'])
+def editar_foto_produto(produto_id):
+    produto = Produto.query.get_or_404(produto_id)
+    if request.method == 'POST':
+        foto = request.files.get('foto')
+        if foto and foto.filename != '':
+            # Pega a extensão do arquivo (ex: .jpg, .png)
+            extensao = os.path.splitext(foto.filename)[1].lower()
+            
+            # Gera um nome único usando UUID (ex: 550e8400-e29b-41d4-a716.jpg)
+            nome_arquivo = f"{uuid.uuid4().hex}{extensao}"
+            
+            # Salva o arquivo fisicamente na pasta
+            caminho_completo = os.path.join(current_app.config['UPLOAD_FOLDER'], nome_arquivo)
+            foto.save(caminho_completo)
+            
+            # Atualiza o nome da foto no banco de dados
+            produto.foto = nome_arquivo
+            db.session.commit()
+        
+        return redirect(url_for('admin.salvar_edicao_produto', produto_id=produto.id))
+    return render_template('admin/editar_foto.html', produto=produto)
+
