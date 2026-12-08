@@ -8,7 +8,7 @@
 
 <div class="row">
     <!-- COLUNA ESQUERDA: PRODUTOS -->
-    <div class="col-md-7 mb-4">
+    <div class="col-md-9 mb-4">
         <div class="card bg-dark border-secondary p-3 h-100">
             <h4 class="text-orange mb-3">Toque para adicionar</h4>
         
@@ -25,7 +25,7 @@
                 {{ categoria or 'Sem categoria' }}
             </h5>
 
-            <div class="row g-2">
+            <div class="row g-5">
 
                 {% for produto in produtos %}
 
@@ -84,7 +84,7 @@
     </div>
 
     <!-- COLUNA DIREITA: CARRINHO E FINALIZAÇÃO -->
-    <div class="col-md-5">
+    <div class="col-md-3">
         <div class="card bg-dark border-secondary p-3">
             <h4 class="text-orange mb-3">Resumo do Pedido</h4>
             
