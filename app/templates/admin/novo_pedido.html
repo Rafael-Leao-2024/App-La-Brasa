@@ -12,21 +12,79 @@
         <div class="card bg-dark border-secondary p-3 h-100">
             <h4 class="text-orange mb-3">Toque para adicionar</h4>
             
-            <div class="row g-2" style="max-height: 70vh; overflow-y: auto;">
+            Para fazer essa alteração, substitua o bloco de produtos atual (da linha 15 até a 29) pelo código abaixo:
+
+```html
+<div class="produtos-categorias"
+     style="max-height: 70vh; overflow-y: auto;">
+
+    {% set categorias = produtos | map(attribute='categoria') | unique | list %}
+
+    {% for categoria in categorias %}
+
+        <div class="categoria-bloco mb-4">
+
+            <h5 class="text-orange border-bottom border-secondary pb-2 mb-3">
+                {{ categoria or 'Sem categoria' }}
+            </h5>
+
+            <div class="row g-2">
+
                 {% for produto in produtos %}
-                <div class="col-6 col-lg-4">
-                    <div class="card text-white p-2 h-100 card-produto-admin" style="cursor: pointer;" onclick="abrirModalAdd({{ produto.id }}, '{{ produto.nome }}', {{ produto.preco }}, '{{ produto.descricao }}', '{{ produto.foto or '' }}', {{ produto.permite_extra | tojson }})">
-                        {% if produto.foto %}
-                            <img src="{{ url_for('static', filename='uploads/' + produto.foto) }}" class="card-lanche img-fluid rounded mb-3" style="max-height: 200px;">
-                        {% else %}
-                            <div class="bg-dark rounded mb-2 d-flex align-items-center justify-content-center" style="height: 80px;">🍔</div>
-                        {% endif %}
-                        <h6 class="mb-1 text-truncate">{{ produto.nome }}</h6>
-                        <span class="text-orange fw-bold small">R$ {{ "%.2f"|format(produto.preco) }}</span>
+
+                    {% if produto.categoria == categoria %}
+
+                    <div class="col-6 col-lg-4">
+
+                        <div class="card text-white p-2 h-100 card-produto-admin"
+                             style="cursor:pointer;"
+                             onclick='abrirModalAdd(
+                                {{ produto.id }},
+                                {{ produto.nome | tojson }},
+                                {{ produto.preco }},
+                                {{ produto.descricao | tojson }},
+                                {{ (produto.foto or '') | tojson }},
+                                {{ produto.permite_extra | tojson }}
+                             )'>
+
+                            {% if produto.foto %}
+                                <img
+                                    src="{{ url_for('static', filename='uploads/' + produto.foto) }}"
+                                    style="height:110px; width:100%; object-fit:cover;">
+                            {% else %}
+                                <div class="bg-secondary rounded mb-2 d-flex align-items-center justify-content-center"
+                                     style="height:110px;">
+                                    🍔
+                                </div>
+                            {% endif %}
+
+                            <h6 class="mb-1 text-truncate">
+                                {{ produto.nome }}
+                            </h6>
+
+                            <span class="text-orange fw-bold small">
+                                R$ {{ "%.2f"|format(produto.preco) }}
+                            </span>
+
+                        </div>
+
                     </div>
-                </div>
+
+                    {% endif %}
+
                 {% endfor %}
+
             </div>
+
+        </div>
+
+    {% endfor %}
+
+</div>
+```
+
+O restante do HTML e todo o JavaScript permanecem exatamente como estão.
+
         </div>
     </div>
 
