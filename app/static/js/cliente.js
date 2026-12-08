@@ -43,7 +43,7 @@ function abrirModalAdd(id, nome, preco, descricao, foto, permiteExtra) {
         extrasDisponiveis.forEach(extra => {
             // 🚨 NOVO VISUAL DO EXTRA AQUI
             const fotoHtml = extra.foto 
-                ? `<img src="/static/uploads/${extra.foto}" style="width: 45px; height: 45px; object-fit: cover; border-radius: 6px;" class="ms-3 border border-secondary">`
+                ? `<img src="/static/uploads/${extra.foto}" style="width: 45px; height: 45px; border-radius: 6px;" class="ms-3 border border-secondary">`
                 : `<div class="ms-3 bg-secondary rounded d-flex align-items-center justify-content-center border border-secondary" style="width: 45px; height: 45px;">🍟</div>`;
 
             listaExtras.innerHTML += `
