@@ -56,9 +56,10 @@ def admin_produtos():
     produtos = Produto.query.order_by(
         db.case(
             (Produto.categoria == 'lanche', 1),
-            (Produto.categoria == 'bebida', 2),
+            (Produto.categoria == 'combo', 2),
             (Produto.categoria == 'porcao', 3),
-            (Produto.categoria == 'extra', 4),
+            (Produto.categoria == 'bebida', 4),
+            (Produto.categoria == 'extra', 5),
             else_=5
         )
     ).all()
