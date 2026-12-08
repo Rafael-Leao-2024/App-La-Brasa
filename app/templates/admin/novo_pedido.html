@@ -11,10 +11,7 @@
     <div class="col-md-7 mb-4">
         <div class="card bg-dark border-secondary p-3 h-100">
             <h4 class="text-orange mb-3">Toque para adicionar</h4>
-            
-            Para fazer essa alteração, substitua o bloco de produtos atual (da linha 15 até a 29) pelo código abaixo:
-
-```html
+        
 <div class="produtos-categorias"
      style="max-height: 70vh; overflow-y: auto;">
 
@@ -50,7 +47,8 @@
                             {% if produto.foto %}
                                 <img
                                     src="{{ url_for('static', filename='uploads/' + produto.foto) }}"
-                                    >
+                                    class="card-lanche img-fluid rounded mb-2"
+                                    style="height:110px; width:100%; object-fit:cover;">
                             {% else %}
                                 <div class="bg-secondary rounded mb-2 d-flex align-items-center justify-content-center"
                                      style="height:110px;">
@@ -81,9 +79,6 @@
     {% endfor %}
 
 </div>
-```
-
-O restante do HTML e todo o JavaScript permanecem exatamente como estão.
 
         </div>
     </div>
