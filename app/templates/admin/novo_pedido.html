@@ -50,7 +50,6 @@
                             {% if produto.foto %}
                                 <img
                                     src="{{ url_for('static', filename='uploads/' + produto.foto) }}"
-                                    style="height:110px; width:100%; object-fit:cover;">
                             {% else %}
                                 <div class="bg-secondary rounded mb-2 d-flex align-items-center justify-content-center"
                                      style="height:110px;">
