@@ -49,9 +49,10 @@
                     <label class="form-label text-white">Categoria</label>
                     <select name="categoria" class="form-select bg-dark text-white border-secondary">
                         <option value="lanche" {% if produto.categoria == 'lanche' %}selected{% endif %}>Lanche</option>
-                        <option value="bebida" {% if produto.categoria == 'bebida' %}selected{% endif %}>Bebida</option>
                         <option value="combo" {% if produto.categoria == 'combo' %}selected{% endif %}>Combo</option>
+                        <option value="bebida" {% if produto.categoria == 'bebida' %}selected{% endif %}>Bebida</option>
                         <option value="porcao" {% if produto.categoria == 'porcao' %}selected{% endif %}>Porção</option>
+                        <option value="sobremesa" {% if produto.categoria == 'sobremesa' %}selected{% endif %}>SobreMesa</option>
                         <option value="extra" {% if produto.categoria == 'extra' %}selected{% endif %}>Adicional (Extra)</option>
                     </select>
                 </div>
