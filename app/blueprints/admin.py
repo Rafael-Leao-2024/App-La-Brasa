@@ -59,8 +59,9 @@ def admin_produtos():
             (Produto.categoria == 'combo', 2),
             (Produto.categoria == 'porcao', 3),
             (Produto.categoria == 'bebida', 4),
-            (Produto.categoria == 'extra', 5),
-            else_=5
+            (Produto.categoria == 'bebida', 5),
+            (Produto.categoria == 'extra', 6),
+            else_=6
         )
     ).all()
     return render_template('admin/produtos.html', produtos=produtos)
@@ -72,8 +73,9 @@ def admin_novo_pedido():
                 (Produto.categoria == 'lanche', 1),
                 (Produto.categoria == 'combo', 2),
                 (Produto.categoria == 'bebida', 3),
-                (Produto.categoria == 'porcao', 4),
-                else_=4
+                (Produto.categoria == 'sobremesa', 4),
+                (Produto.categoria == 'porcao', 5),
+                else_=5
             )).all()
     # Pega só os extras
     extras = Produto.query.filter_by(categoria='extra', ativo=True).all()
