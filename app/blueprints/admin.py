@@ -58,7 +58,7 @@ def admin_produtos():
             (Produto.categoria == 'lanche', 1),
             (Produto.categoria == 'combo', 2),
             (Produto.categoria == 'porcao', 3),
-            (Produto.categoria == 'bebida', 4),
+            (Produto.categoria == 'sobremesa', 4),
             (Produto.categoria == 'bebida', 5),
             (Produto.categoria == 'extra', 6),
             else_=6
